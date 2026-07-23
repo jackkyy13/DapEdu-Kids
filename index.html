@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DapEdu Kids- Petualangan Belajar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Dekorasi Background -->
+<div class="bg-decorations">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="floating-emoji f1">☁️</div>
+  <div class="floating-emoji f2">⭐</div>
+  <div class="floating-emoji f3">🌈</div>
+  <div class="floating-emoji f4">🎈</div>
+</div>
+
+<!-- Modal Login -->
+<div id="modal-login" class="modal active">
+  <div class="modal-content login-modal">
+    <div class="login-deco">
+      <span class="deco-emoji d1">🎈</span>
+      <span class="deco-emoji d2">⭐</span>
+      <span class="deco-emoji d3">🌟</span>
+      <span class="deco-emoji d4">🎯</span>
+    </div>
+    <div class="login-mascot">🦉</div>
+    <h1 class="logo-big">
+      <span style="color:var(--primary)">Dap</span><span style="color:var(--pink)">Edu</span><span style="color:var(--yellow)">Kids</span>
+    </h1>
+    <p class="tagline">Petualangan Belajar Paling Seru! 🚀</p>
+    <form id="form-login" class="form-login">
+      <label class="form-label">
+        <span class="label-text">👶 Nama Pemain</span>
+        <input type="text" id="input-nama" required maxlength="20" placeholder="Tulis namamu di sini..." autocomplete="off">
+      </label>
+      <label class="form-label">
+        <span class="label-text">👨‍👩‍👧 Email Orang Tua</span>
+        <input type="email" id="input-email" required placeholder="contoh@email.com" autocomplete="email">
+      </label>
+      <p class="form-note">💡 Data disimpan di browser kamu saja, aman!!!</p>
+      <button type="submit" class="btn-sticker btn-big btn-primary">
+        🎮 Mulai Bermain dan Belajar!
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Papan Juara -->
+<div id="modal-leaderboard" class="modal">
+  <div class="modal-content">
+    <button class="btn-close" onclick="closeModal('modal-leaderboard')">✕</button>
+    <h2 class="modal-title">🏆 Papan Juara</h2>
+    <div class="leaderboard-current">
+      <div class="lb-trophy">🥇</div>
+      <p class="lb-label">Poinmu Sekarang</p>
+      <div class="lb-stars">⭐ <span id="lb-stars">0</span></div>
+      <p class="lb-name" id="lb-name">-</p>
+    </div>
+    <div class="leaderboard-divider">
+      <span>🏆 Top 10 Pemain 🏆</span>
+    </div>
+    <div class="leaderboard-list" id="leaderboard-list">
+      <div class="lb-empty">
+        <p>😴 Belum ada pemain lain di sini...</p>
+        <p class="lb-small">Papan juara global akan segera hadir!</p>
+      </div>
+    </div>
+    <p class="lb-note">💡 Papan juara online (Firebase) akan terhubung di versi mendatang.</p>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo" onclick="goHome()">
+      <span class="logo-icon">🦉</span>
+      <span class="logo-text">
+        <span style="color:var(--primary)">Dap</span><span style="color:var(--pink)">Edu</span><span style="color:var(--yellow)">Kids</span>
+      </span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="player-chip" id="player-chip">
+      <span class="player-avatar">🙍</span>
+      <div class="player-info">
+        <span class="player-name" id="header-nama">Tamu</span>
+        <span class="player-stars">⭐ <span id="header-bintang">0</span></span>
+      </div>
+    </div>
+    <button class="btn-icon" onclick="openModal('modal-leaderboard')" title="Papan Juara" aria-label="Papan Juara">🏆</button>
+    <button class="btn-icon" id="btn-mute" onclick="toggleMute()" title="Mute Audio" aria-label="Mute">🔊</button>
+    <button class="btn-icon btn-logout" onclick="logout()" title="Ganti Pemain" aria-label="Logout">🚪</button>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen active">
+    <div class="home-hero">
+      <div class="hero-text">
+        <p class="hero-wave">👋 Halo, selamat datang!</p>
+        <h1 class="hero-title">Sudah siap <span id="hero-nama">Pemain</span>???</h1>
+        <p class="hero-subtitle">Yuk pilih petualangan seru hari ini 🎈</p>
+      </div>
+      <div class="hero-mascot">
+        <div class="mascot-bubble">Ayo belajar bareng Bang Owi!</div>
+        <div class="mascot-emoji">🦉</div>
+      </div>
+    </div>
+
+    <div class="section-label">
+      <span class="label-dot"></span>
+      <span>📚 Modul Baca</span>
+    </div>
+    <div class="game-grid">
+      <div class="game-card card-cyan" onclick="startGame('baca-suku')">
+        <div class="card-icon">🧩</div>
+        <h3>Susun Suku Kata</h3>
+        <p>Rangkai balon suku kata jadi kata</p>
+        <div class="card-badge badge-cyan">Baca</div>
+        <div class="card-stars">⭐ 67 soal</div>
+      </div>
+      <div class="game-card card-pink" onclick="startGame('baca-huruf')">
+        <div class="card-icon">🔤</div>
+        <h3>Cari Huruf Hilang</h3>
+        <p>Tebak huruf vokal yang hilang</p>
+        <div class="card-badge badge-pink">Baca</div>
+        <div class="card-stars">⭐ 130+ soal</div>
+      </div>
+    </div>
+
+    <div class="section-label">
+      <span class="label-dot dot-yellow"></span>
+      <span>🔢 Modul Hitung</span>
+    </div>
+    <div class="game-grid">
+      <div class="game-card card-yellow" onclick="startGame('hitung-makan')">
+        <div class="card-icon">🍌</div>
+        <h3>Kasih Makan Hewan</h3>
+        <p>Hitung makanan hewan lucu</p>
+        <div class="card-badge badge-yellow">Hitung</div>
+        <div class="card-stars">⭐ 200+ soal</div>
+      </div>
+      <div class="game-card card-green" onclick="startGame('hitung-timbang')">
+        <div class="card-icon">⚖️</div>
+        <h3>Timbangan Angka</h3>
+        <p>Pilih yang lebih banyak atau sedikit</p>
+        <div class="card-badge badge-green">Hitung</div>
+        <div class="card-stars">⭐ 900+ soal</div>
+      </div>
+    </div>
+
+    <div class="info-cards">
+      <div class="info-card info-yellow">
+        <span class="info-icon">⭐</span>
+        <p>Jawaban Benar</p>
+        <strong>+5 Bintang</strong>
+      </div>
+      <div class="info-card info-pink">
+        <span class="info-icon">💫</span>
+        <p>Jawaban Salah</p>
+        <strong>-2 Bintang</strong>
+      </div>
+      <div class="info-card info-cyan">
+        <span class="info-icon">🎯</span>
+        <p>Total Soal</p>
+        <strong>1000+ Soal</strong>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>🎨 Dibuat oleh Daffa Faaiz Al-Zakkii | https://github.com/jackkyy13</p>
+    </footer>
+  </section>
+
+  <!-- GAME: SUSUN SUKU KATA -->
+  <section id="screen-baca-suku" class="screen game-screen">
+    <div class="game-topbar">
+      <button class="btn-back" onclick="goHome()">🏠 Menu</button>
+      <h2 class="game-title">🧩 Susun Suku Kata</h2>
+      <div class="session-stars">⭐ <span id="suku-session">0</span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-info">Soal ke-<span id="suku-qnum">1</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="suku-progress"></div></div>
+    </div>
+    <div class="game-area">
+      <div class="emoji-display" id="suku-emoji">📚</div>
+      <p class="instruction">Susun balon suku kata menjadi kata yang benar!</p>
+      <div class="word-slots" id="suku-slots"></div>
+      <div class="syllable-options" id="suku-options"></div>
+      <div class="feedback" id="suku-feedback"></div>
+      <button class="btn-sticker btn-primary btn-next hidden" id="suku-next" onclick="nextQuestion('baca-suku')">Lanjut ➡️</button>
+    </div>
+  </section>
+
+  <!-- GAME: CARI HURUF HILANG -->
+  <section id="screen-baca-huruf" class="screen game-screen">
+    <div class="game-topbar">
+      <button class="btn-back" onclick="goHome()">🏠 Menu</button>
+      <h2 class="game-title">🔤 Cari Huruf Hilang</h2>
+      <div class="session-stars">⭐ <span id="huruf-session">0</span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-info">Soal ke-<span id="huruf-qnum">1</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="huruf-progress"></div></div>
+    </div>
+    <div class="game-area">
+      <div class="emoji-display" id="huruf-emoji">🐈</div>
+      <p class="instruction">Huruf apa yang hilang? Pilih jawabannya!</p>
+      <div class="word-display" id="huruf-word"></div>
+      <div class="letter-options" id="huruf-options"></div>
+      <div class="feedback" id="huruf-feedback"></div>
+      <button class="btn-sticker btn-primary btn-next hidden" id="huruf-next" onclick="nextQuestion('baca-huruf')">Lanjut ➡️</button>
+    </div>
+  </section>
+
+  <!-- GAME: KASIH MAKAN HEWAN -->
+  <section id="screen-hitung-makan" class="screen game-screen">
+    <div class="game-topbar">
+      <button class="btn-back" onclick="goHome()">🏠 Menu</button>
+      <h2 class="game-title">🍌 Kasih Makan Hewan</h2>
+      <div class="session-stars">⭐ <span id="makan-session">0</span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-info">Soal ke-<span id="makan-qnum">1</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="makan-progress"></div></div>
+    </div>
+    <div class="game-area">
+      <div class="emoji-display" id="makan-emoji">🐵</div>
+      <p class="instruction" id="makan-instruction">Kasih makan...</p>
+      <p class="hint-text">👆 Klik makanan satu per satu untuk ngitung, lalu pilih jawaban!</p>
+      <div class="counter-display">Sudah dikasih: <span id="makan-counter">0</span></div>
+      <div class="food-area" id="makan-foods"></div>
+      <p class="hint-text">Berapa jumlah semua makanan?</p>
+      <div class="number-options" id="makan-options"></div>
+      <div class="feedback" id="makan-feedback"></div>
+      <button class="btn-sticker btn-primary btn-next hidden" id="makan-next" onclick="nextQuestion('hitung-makan')">Lanjut ➡️</button>
+    </div>
+  </section>
+
+  <!-- GAME: TIMBANGAN ANGKA -->
+  <section id="screen-hitung-timbang" class="screen game-screen">
+    <div class="game-topbar">
+      <button class="btn-back" onclick="goHome()">🏠 Menu</button>
+      <h2 class="game-title">⚖️ Timbangan Angka</h2>
+      <div class="session-stars">⭐ <span id="timbang-session">0</span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-info">Soal ke-<span id="timbang-qnum">1</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="timbang-progress"></div></div>
+    </div>
+    <div class="game-area">
+      <p class="instruction big" id="timbang-instruction">Pilih yang paling banyak!</p>
+      <div class="timbang-container">
+        <div class="timbang-side" id="timbang-left" data-side="left">
+          <div class="timbang-emoji" id="timbang-left-emoji"></div>
+          <div class="count-label" id="timbang-left-count"></div>
+        </div>
+        <div class="timbang-vs">VS</div>
+        <div class="timbang-side" id="timbang-right" data-side="right">
+          <div class="timbang-emoji" id="timbang-right-emoji"></div>
+          <div class="count-label" id="timbang-right-count"></div>
+        </div>
+      </div>
+      <div class="feedback" id="timbang-feedback"></div>
+      <button class="btn-sticker btn-primary btn-next hidden" id="timbang-next" onclick="nextQuestion('hitung-timbang')">Lanjut ➡️</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="confetti-container"></div>
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
